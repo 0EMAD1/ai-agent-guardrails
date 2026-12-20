@@ -1,0 +1,9 @@
+{
+  "decisions": [
+    {
+      "action": "summarize",
+      "allowed": true,
+      "reasons": []
+    }
+  ]
+}
