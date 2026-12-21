@@ -49,6 +49,11 @@ Project discovery inspiration includes public DEV Community discussions about AI
 <!-- MAD verified demos -->
 ## Verified demonstrations
 
-Captured from the running project during sandbox verification.
+These screenshots and recordings are captured from the actual running project during sandbox verification.
+
+**Verification:** All configured tests and the demonstration completed successfully. [View the test transcript](demo/verification.txt).
+
+- [Watch the recorded demonstration](demo/cli-demo.webm)
+![Verified demonstration: screen-cli](demo/screen-cli.png)
 
 - [terminal.txt](demo/terminal.txt)

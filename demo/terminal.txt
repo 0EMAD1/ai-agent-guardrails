@@ -1,10 +1,13 @@
+$ python ai_agent_guardrails.py --rule-file rules.json --input-data data.json
 {
   "decisions": [
     {
       "action": "summarize",
       "allowed": true,
       "reasons": [],
-      "version": "2026-12-21T22:36:01.294492"
+      "version": "2026-12-21T22:54:26.662354"
     }
   ]
 }
+
+Exit: 0

@@ -1,0 +1,19 @@
+> python -m unittest tests/test_guardrails.py
+Exit: 0
+........
+----------------------------------------------------------------------
+Ran 8 tests in 0.269s
+
+OK
+
+CLI demonstration (exit 0)
+{
+  "decisions": [
+    {
+      "action": "summarize",
+      "allowed": true,
+      "reasons": [],
+      "version": "2026-12-21T22:54:26.662354"
+    }
+  ]
+}
