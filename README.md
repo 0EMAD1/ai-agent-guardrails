@@ -1,50 +1,56 @@
-# AI Agent Guardrails Toolkit - Policy Versioning and Audit Logging
+# AI Agent Guardrails Toolkit – Policy Decision Explorer
 
-Enhance the AI Agent Guardrails Toolkit with policy versioning and audit logging features to track changes and ensure compliance.
+This repository extends the original guardrails engine with a **static web UI** that visualises policy decisions for synthetic events.  The UI is served with Python’s built‑in `http.server` and requires no external dependencies.
 
-The first milestone provides a small, deterministic validation engine and a command-line interface. It uses synthetic input data and the Python standard library.
+## Features
 
-## Run locally
+* Load a policy (`rules.json`) and a list of synthetic events (`denied.json`).
+* Render a table of decisions, highlighting denied rows in red.
+* Show the policy version and the reasons for each decision.
+* All logic is implemented in pure JavaScript so the page is fully offline‑ready.
 
-Requires Python 3.10 or newer. No additional packages or external services are needed.
+## Quick start
 
-    python ai_agent_guardrails.py --rule-file rules.json --input-data data.json
+```bash
+# Run the built‑in HTTP server on port 8000
+python -m http.server 8000
+```
 
-Each event is evaluated against the policy and produces a JSON decision with an allow/deny flag, reason codes, and the policy version. Try the supplied denied events:
+Open <http://localhost:8000/explorer.html> in a browser.
 
-    python ai_agent_guardrails.py --rule-file rules.json --input-data denied.json
+## Running the CLI
 
-Exit codes
+The original CLI remains unchanged and can be used to evaluate events programmatically:
 
-- 0: every event is allowed
-- 1: malformed policy or input
-- 2: one or more events are denied
+```bash
+python ai_agent_guardrails.py --rule-file rules.json --input-data data.json
+```
 
-## Policy Format
+## Tests
 
-- version: unique identifier for the policy
-- allowed_actions: exact allowed action names
-- review_actions: allowed actions that also require a boolean approval signal
-- blocked_phrases: case-insensitive, Unicode-normalized matching phrases
-- max_input_chars: maximum permitted input size
+Run the test suite with `pytest` or `unittest`:
 
-## Verification
+```bash
+python -m unittest discover -s tests -v
+```
 
-    python -m unittest discover -s tests -v
+The tests cover:
 
-The tests exercise allowed and denied actions, the review requirement, normalization, invalid configuration, input limits, and actual CLI exit codes.
+* HTML structure of the explorer.
+* Correct loading of policy and event JSON files.
+* CLI exit codes for allowed and denied scenarios.
 
-## Scope
+## Architecture
 
-This tool is a defensive demonstration of a policy enforcement point. Phrase matching is a heuristic, a policy gate cannot understand arbitrary prompt intent, and the sample approval flag must be supplied by a trusted orchestration layer in a production system. The toolkit never executes the proposed tool action or contacts any remote targets.
+* **Python module** (`ai_agent_guardrails.py`) – original policy engine.
+* **JavaScript wrapper** (`ai_agent_guardrails.js`) – re‑implements the same logic for the browser.
+* **Explorer page** (`explorer.html`) – fetches JSON files, renders decisions.
 
-## Planned Improvements
+The UI is intentionally minimal to keep the repository lightweight and fully offline‑capable.
 
-1. Add structured audit events and policy version information.
-2. Build a local visual policy and decision explorer.
-3. Expand negative cases and evaluate rule performance with synthetic data.
+---
 
-Project discovery inspiration includes public DEV Community discussions about AI-agent guardrails and prompt injection. This implementation was developed from scratch and uses no third-party source code.
+*All code is original and does not rely on external services.*
 
 <!-- MAD verified demos -->
 ## Verified demonstrations

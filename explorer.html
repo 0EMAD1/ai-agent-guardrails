@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AI Agent Guardrails Explorer</title>
+<style>
+body{font-family:Arial,sans-serif;margin:2rem}
+#decisions{border-collapse:collapse;width:100%}
+#decisions th, #decisions td{border:1px solid #ccc;padding:.5rem}
+#decisions tr.deny{background:#ffe6e6}
+#decisions tr.allow{background:#e6ffe6}
+</style>
+</head>
+<body>
+<h1>Policy Decision Explorer</h1>
+<p>Policy version: <span id="policy-version"></span></p>
+<table id="decisions">
+<thead><tr><th>Action</th><th>Allowed</th><th>Reasons</th></tr></thead>
+<tbody></tbody>
+</table>
+<script>
+async function loadJSON(path){const res=await fetch(path);return await res.json();}
+async function init(){
+ const policy=await loadJSON('rules.json');
+ const events=await loadJSON('denied.json');
+ document.getElementById('policy-version').textContent=policy.version||'unknown';
+ const tbody=document.querySelector('#decisions tbody');
+ events.forEach(e=>{
+  const decision=aiGuardrails.evaluate(policy, e);
+  const tr=document.createElement('tr');
+  tr.className=decision.allowed?'allow':'deny';
+  tr.innerHTML=`<td>${decision.action}</td><td>${decision.allowed}</td><td>${decision.reasons.join(', ')}</td>`;
+  tbody.appendChild(tr);
+ });
+}
+// expose evaluate from the guardrails module
+const aiGuardrails={evaluate:window.evaluate||function(){throw new Error('evaluate not loaded')}};
+init();
+</script>
+<script src="ai_agent_guardrails.js"></script>
+</body>
+</html>
