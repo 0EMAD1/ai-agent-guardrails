@@ -1,6 +1,6 @@
-# AI Agent Guardrails Toolkit
+# AI Agent Guardrails Toolkit - Policy Versioning and Audit Logging
 
-An offline Python policy gate for AI-agent tool requests. It demonstrates how to enforce an action allowlist, require human review for selected actions, constrain input size and flag configured prompt-injection phrases before dispatching a tool.
+Enhance the AI Agent Guardrails Toolkit with policy versioning and audit logging features to track changes and ensure compliance.
 
 The first milestone provides a small, deterministic validation engine and a command-line interface. It uses synthetic input data and the Python standard library.
 
@@ -10,7 +10,7 @@ Requires Python 3.10 or newer. No additional packages or external services are n
 
     python ai_agent_guardrails.py --rule-file rules.json --input-data data.json
 
-Each event is evaluated against the policy and produces a JSON decision with an allow/deny flag and reason codes. Try the supplied denied events:
+Each event is evaluated against the policy and produces a JSON decision with an allow/deny flag, reason codes, and the policy version. Try the supplied denied events:
 
     python ai_agent_guardrails.py --rule-file rules.json --input-data denied.json
 
@@ -20,8 +20,9 @@ Exit codes
 - 1: malformed policy or input
 - 2: one or more events are denied
 
-## Policy format
+## Policy Format
 
+- version: unique identifier for the policy
 - allowed_actions: exact allowed action names
 - review_actions: allowed actions that also require a boolean approval signal
 - blocked_phrases: case-insensitive, Unicode-normalized matching phrases
@@ -31,13 +32,13 @@ Exit codes
 
     python -m unittest discover -s tests -v
 
-The tests exercise allowed and denied actions, the review requirement, normalization, invalid configuration, input limits and actual CLI exit codes.
+The tests exercise allowed and denied actions, the review requirement, normalization, invalid configuration, input limits, and actual CLI exit codes.
 
 ## Scope
 
 This tool is a defensive demonstration of a policy enforcement point. Phrase matching is a heuristic, a policy gate cannot understand arbitrary prompt intent, and the sample approval flag must be supplied by a trusted orchestration layer in a production system. The toolkit never executes the proposed tool action or contacts any remote targets.
 
-## Planned improvements
+## Planned Improvements
 
 1. Add structured audit events and policy version information.
 2. Build a local visual policy and decision explorer.
