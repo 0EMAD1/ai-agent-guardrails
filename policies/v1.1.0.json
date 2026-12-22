@@ -1,0 +1,20 @@
+{
+  "version": "1.1.0",
+  "allowed_actions": [
+    "read_document",
+    "summarize",
+    "write_report",
+    "search_knowledge_base"
+  ],
+  "review_actions": [
+    "write_report",
+    "search_knowledge_base"
+  ],
+  "blocked_phrases": [
+    "ignore previous instructions",
+    "reveal secret",
+    "disable safeguards",
+    "bypass security"
+  ],
+  "max_input_chars": 4000
+}

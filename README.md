@@ -1,29 +1,31 @@
-# AI Agent Guardrails Toolkit – Policy Decision Explorer
+# AI Agent Guardrails Toolkit
 
-This repository extends the original guardrails engine with a **static web UI** that visualises policy decisions for synthetic events.  The UI is served with Python’s built‑in `http.server` and requires no external dependencies.
+This repository extends the original guardrails engine with policy versioning and audit logging capabilities.
 
 ## Features
 
-* Load a policy (`rules.json`) and a list of synthetic events (`denied.json`).
-* Render a table of decisions, highlighting denied rows in red.
-* Show the policy version and the reasons for each decision.
-* All logic is implemented in pure JavaScript so the page is fully offline‑ready.
+* Load policies from a directory (`policies/`) with support for multiple versions
+* Select specific policy versions or use the latest available
+* Write structured audit logs to `audit.log`
+* Backward compatibility with existing `--rule-file` flag
+* All logic is implemented in pure Python so the tool is fully offline-ready
 
 ## Quick start
 
 ```bash
-# Run the built‑in HTTP server on port 8000
-python -m http.server 8000
-```
+# Run the CLI with a specific policy version
+python ai_agent_guardrails.py --policy-dir policies --policy-version 1.0.0 --input-data data.json
 
-Open <http://localhost:8000/explorer.html> in a browser.
+# Or use backward compatibility with rule file
+python ai_agent_guardrails.py --rule-file policies/v1.0.0.json --input-data data.json
+```
 
 ## Running the CLI
 
 The original CLI remains unchanged and can be used to evaluate events programmatically:
 
 ```bash
-python ai_agent_guardrails.py --rule-file rules.json --input-data data.json
+python ai_agent_guardrails.py --policy-dir policies --policy-version 1.0.0 --input-data data.json
 ```
 
 ## Tests
@@ -36,17 +38,18 @@ python -m unittest discover -s tests -v
 
 The tests cover:
 
-* HTML structure of the explorer.
-* Correct loading of policy and event JSON files.
-* CLI exit codes for allowed and denied scenarios.
+* Policy loading and version selection
+* Correct evaluation of events against policies
+* CLI exit codes for allowed and denied scenarios
+* Audit log generation
 
 ## Architecture
 
-* **Python module** (`ai_agent_guardrails.py`) – original policy engine.
-* **JavaScript wrapper** (`ai_agent_guardrails.js`) – re‑implements the same logic for the browser.
-* **Explorer page** (`explorer.html`) – fetches JSON files, renders decisions.
+* **Python module** (`ai_agent_guardrails.py`) – main policy engine with new versioning and audit features
+* **Policy directory** (`policies/`) – contains multiple policy versions in JSON format
+* **Audit logging** – structured JSON logs written to `audit.log`
 
-The UI is intentionally minimal to keep the repository lightweight and fully offline‑capable.
+The tool is intentionally minimal to keep the repository lightweight and fully offline-capable.
 
 ---
 
@@ -59,7 +62,6 @@ These screenshots and recordings are captured from the actual running project du
 
 **Verification:** All configured tests and the demonstration completed successfully. [View the test transcript](demo/verification.txt).
 
-- [Watch the recorded demonstration](demo/cli-demo.webm)
-![Verified demonstration: screen-cli](demo/screen-cli.png)
+- [Watch the recorded demonstration](demo/demo.webm)
+![Verified demonstration: screen-1](demo/screen-1.png)
 
-- [terminal.txt](demo/terminal.txt)

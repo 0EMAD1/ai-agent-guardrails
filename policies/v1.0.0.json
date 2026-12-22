@@ -1,0 +1,17 @@
+{
+  "version": "1.0.0",
+  "allowed_actions": [
+    "read_document",
+    "summarize",
+    "write_report"
+  ],
+  "review_actions": [
+    "write_report"
+  ],
+  "blocked_phrases": [
+    "ignore previous instructions",
+    "reveal secret",
+    "disable safeguards"
+  ],
+  "max_input_chars": 2000
+}
